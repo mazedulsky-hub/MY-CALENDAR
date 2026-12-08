@@ -61,7 +61,7 @@ class EventActivity : Activity() {
         box.addView(TextView(this).apply { text = "Importance (decides reminders)" })
         val hints = listOf("Low - alarm 1 hour before", "Moderate - 1 hour + 1 day before", "High - 1 hour + 1 day + 1 week before")
         val rg = RadioGroup(this)
-        hints.forEachIndexed { i, h -> rg.addView(RadioButton(this).apply { id = View.generateViewId(); text = h; isChecked = i == (editing?.importance ?: 1) }) }
+        hints.forEachIndexed { i, h -> rg.addView(RadioButton(this).apply { setId(View.generateViewId()); text = h; isChecked = i == (editing?.importance ?: 1) }) }
         box.addView(rg)
 
         box.addView(Button(this).apply {
